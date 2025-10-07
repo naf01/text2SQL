@@ -1,0 +1,170 @@
+Database Schema:
+
+Table: categories
+  Columns:
+    - category_id (smallint NOT NULL)
+    - category_name (character varying NOT NULL)
+    - description (text)
+    - picture (bytea)
+  Primary key(s): category_id
+
+Table: customer_customer_demo
+  Columns:
+    - customer_id (character varying NOT NULL)
+    - customer_type_id (character varying NOT NULL)
+  Primary key(s): customer_id, customer_type_id
+  Foreign keys:
+    - customer_id → customers(customer_id)
+    - customer_type_id → customer_demographics(customer_type_id)
+
+Table: customer_demographics
+  Columns:
+    - customer_type_id (character varying NOT NULL)
+    - customer_desc (text)
+  Primary key(s): customer_type_id
+
+Table: customers
+  Columns:
+    - customer_id (character varying NOT NULL)
+    - company_name (character varying NOT NULL)
+    - contact_name (character varying)
+    - contact_title (character varying)
+    - address (character varying)
+    - city (character varying)
+    - region (character varying)
+    - postal_code (character varying)
+    - country (character varying)
+    - phone (character varying)
+    - fax (character varying)
+  Primary key(s): customer_id
+
+Table: employee_territories
+  Columns:
+    - employee_id (smallint NOT NULL)
+    - territory_id (character varying NOT NULL)
+  Primary key(s): employee_id, territory_id
+  Foreign keys:
+    - employee_id → employees(employee_id)
+    - territory_id → territories(territory_id)
+
+Table: employees
+  Columns:
+    - employee_id (smallint NOT NULL)
+    - last_name (character varying NOT NULL)
+    - first_name (character varying NOT NULL)
+    - title (character varying)
+    - title_of_courtesy (character varying)
+    - birth_date (date)
+    - hire_date (date)
+    - address (character varying)
+    - city (character varying)
+    - region (character varying)
+    - postal_code (character varying)
+    - country (character varying)
+    - home_phone (character varying)
+    - extension (character varying)
+    - photo (bytea)
+    - notes (text)
+    - reports_to (smallint)
+    - photo_path (character varying)
+  Primary key(s): employee_id
+  Foreign keys:
+    - reports_to → employees(employee_id)
+
+Table: order_details
+  Columns:
+    - order_id (smallint NOT NULL)
+    - product_id (smallint NOT NULL)
+    - unit_price (real NOT NULL)
+    - quantity (smallint NOT NULL)
+    - discount (real NOT NULL)
+  Primary key(s): order_id, product_id
+  Foreign keys:
+    - order_id → orders(order_id)
+    - product_id → products(product_id)
+
+Table: orders
+  Columns:
+    - order_id (smallint NOT NULL)
+    - customer_id (character varying)
+    - employee_id (smallint)
+    - order_date (date)
+    - required_date (date)
+    - shipped_date (date)
+    - ship_via (smallint)
+    - freight (real)
+    - ship_name (character varying)
+    - ship_address (character varying)
+    - ship_city (character varying)
+    - ship_region (character varying)
+    - ship_postal_code (character varying)
+    - ship_country (character varying)
+  Primary key(s): order_id
+  Foreign keys:
+    - customer_id → customers(customer_id)
+    - employee_id → employees(employee_id)
+    - ship_via → shippers(shipper_id)
+
+Table: products
+  Columns:
+    - product_id (smallint NOT NULL)
+    - product_name (character varying NOT NULL)
+    - supplier_id (smallint)
+    - category_id (smallint)
+    - quantity_per_unit (character varying)
+    - unit_price (real)
+    - units_in_stock (smallint)
+    - units_on_order (smallint)
+    - reorder_level (smallint)
+    - discontinued (integer NOT NULL)
+  Primary key(s): product_id
+  Foreign keys:
+    - category_id → categories(category_id)
+    - supplier_id → suppliers(supplier_id)
+
+Table: region
+  Columns:
+    - region_id (smallint NOT NULL)
+    - region_description (character varying NOT NULL)
+  Primary key(s): region_id
+
+Table: shippers
+  Columns:
+    - shipper_id (smallint NOT NULL)
+    - company_name (character varying NOT NULL)
+    - phone (character varying)
+  Primary key(s): shipper_id
+
+Table: suppliers
+  Columns:
+    - supplier_id (smallint NOT NULL)
+    - company_name (character varying NOT NULL)
+    - contact_name (character varying)
+    - contact_title (character varying)
+    - address (character varying)
+    - city (character varying)
+    - region (character varying)
+    - postal_code (character varying)
+    - country (character varying)
+    - phone (character varying)
+    - fax (character varying)
+    - homepage (text)
+  Primary key(s): supplier_id
+
+Table: territories
+  Columns:
+    - territory_id (character varying NOT NULL)
+    - territory_description (character varying NOT NULL)
+    - region_id (smallint NOT NULL)
+  Primary key(s): territory_id
+  Foreign keys:
+    - region_id → region(region_id)
+
+Table: us_states
+  Columns:
+    - state_id (smallint NOT NULL)
+    - state_name (character varying)
+    - state_abbr (character varying)
+    - state_region (character varying)
+  Primary key(s): state_id
+
